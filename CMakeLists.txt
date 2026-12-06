@@ -7,31 +7,19 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_FLAGS "-g")
 
 # glad
-file(GLOB_RECURSE GLAD_SOURCE
+file(GLOB GLAD_SOURCE
 		"src/glad.c"
 )
 
 # ufbx
-file(GLOB_RECURSE UFBX_SOURCE
+file(GLOB UFBX_SOURCE
 	"src/ufbx.c"
 )
  
-# Source files 
-set(SOURCES
-    src/main.cpp
-    src/window.cpp
-    src/OpenGL/GL_buffers.cpp
-    src/OpenGL/GL_camera.cpp
-    src/OpenGL/GL_light_source.cpp
-    src/OpenGL/GL_mesh.cpp
-    src/OpenGL/GL_shader.cpp
-	src/OpenGL/GL_crosshair.cpp
-	src/OpenGL/GL_texture.cpp
-    src/OpenGL/GL_sphere.cpp
-    ${GLAD_SOURCE}
-	${UFBX_SOURCE}
-)
- 
+# Source files
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS "src/*.cpp")
+
+list(APPEND SOURCES ${GLAD_SOURCE} ${UFBX_SOURCE})
 add_executable(${PROJECT_NAME} ${SOURCES})
  
 # Include directories

@@ -36,7 +36,6 @@ int main() {
                        "../src/OpenGL/Shaders/PBR/pbr2.frag");
     Shader lightCubeShader("../src/OpenGL/Shaders/Lighting/GL_light_cube.vert",
                            "../src/OpenGL/Shaders/Lighting/GL_light_cube.frag");
-    glm::mat4 model = glm::mat4(1.f);
 
     Camera cam(WIDTH, HEIGHT, lightShader.GetProgram());
 

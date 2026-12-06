@@ -25,3 +25,8 @@ Window::Window(int width, int height, const char *title) {
 
 	gladLoadGL();
 }
+
+Window::~Window() {
+	glfwDestroyWindow(window);
+	glfwTerminate();
+}

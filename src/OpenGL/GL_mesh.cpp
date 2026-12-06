@@ -272,5 +272,6 @@ Mesh::~Mesh() {
     vbo->Delete();
     ebo->Delete();
 
-    texture->Delete();
+    if (texture)
+        texture->Delete();
 }

@@ -10,6 +10,7 @@ public:
     GLFWwindow *window;
 
     Window(int width, int height, const char *title);
+    ~Window();
 
 private:
     int m_width, m_height;

@@ -6,15 +6,16 @@
 #include <string>
 
 class Texture {
-  public:
+public:
     GLuint handle;
-    Texture(const std::string& pathToTex);
+
+    Texture(const std::string &pathToTex);
 
     void Bind();
+
     void UnBind();
 
     void Delete();
-  private:
 };
 
 #endif // TEXTURE_H

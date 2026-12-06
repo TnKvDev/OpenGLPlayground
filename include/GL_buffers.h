@@ -5,32 +5,39 @@
 #include <vector>
 
 struct VBO {
-	GLuint handle;
+    GLuint handle;
 
-	VBO(std::vector<Vertex> verts);
+    VBO(std::vector<Vertex> verts);
 
-	void Bind();
-	void UnBind();
-	void Delete();
+    void Bind();
+
+    void UnBind();
+
+    void Delete();
 };
 
 struct VAO {
-	GLuint handle;
+    GLuint handle;
 
-	VAO();
+    VAO();
 
-	void Bind();
-	void UnBind();
-	void LinkAttrib(VBO* vbo, GLuint index, GLsizei size, GLenum type, GLsizei stride, const void* offset);
-	void Delete();
+    void Bind();
+
+    void UnBind();
+
+    void LinkAttrib(VBO *vbo, GLuint index, GLsizei size, GLenum type, GLsizei stride, const void *offset);
+
+    void Delete();
 };
 
 struct EBO {
-	GLuint handle;
+    GLuint handle;
 
-	EBO(std::vector<GLuint> indices);
+    EBO(std::vector<GLuint> indices);
 
-	void Bind();
-	void UnBind();
-	void Delete();
+    void Bind();
+
+    void UnBind();
+
+    void Delete();
 };

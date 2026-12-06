@@ -6,15 +6,15 @@
 #include <iostream>
 
 class Window {
-	public:
-		GLFWwindow* window;
+public:
+    GLFWwindow *window;
 
-		Window(int width, int height, const char* title);
+    Window(int width, int height, const char *title);
 
-	private:
-		int m_width, m_height;
+private:
+    int m_width, m_height;
 
-    static void framebuffer_callback(GLFWwindow* window, int width, int height) {
-      glViewport(0, 0, width, height);
+    static void framebuffer_callback(GLFWwindow *window, int width, int height) {
+        glViewport(0, 0, width, height);
     }
 };

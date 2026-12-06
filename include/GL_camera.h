@@ -13,9 +13,9 @@ class Camera {
 public:
     Camera(int w, int h, GLuint program);
 
-    void SetFOV(float val) { FOV = (float) val; }
-    void SetNearPlane(float val) { nearPlane = (float) val; }
-    void SetFarPlane(float val) { farPlane = (float) val; }
+    void SetFOV(float val) { FOV = val; }
+    void SetNearPlane(float val) { nearPlane = val; }
+    void SetFarPlane(float val) { farPlane = val; }
     void SetPosition(const glm::vec3 &val) { position = val; }
     glm::vec3 GetPosition() { return position; }
 

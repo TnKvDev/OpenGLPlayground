@@ -10,10 +10,6 @@ set(CMAKE_CXX_FLAGS "-g")
 file(GLOB_RECURSE GLAD_SOURCE
 		"src/glad.c"
 )
- 
-if(NOT GLAD_SOURCE)
-    message(FATAL_ERROR "Could not find glad.c")
-endif()
 
 # ufbx
 file(GLOB_RECURSE UFBX_SOURCE

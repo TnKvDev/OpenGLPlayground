@@ -90,10 +90,35 @@ vec3 PBR() {
 
     vec3 ambient = vec3(0.03) * albedo; // subtle ambient; IBL would go here
     return ambient + emissivity + Lo;
+
+}
+
+vec3 PBR_tex() {
+    vec3 N = normalize(Normal);
+    vec3 V = normalize(camPos - FragPos);
+
+    vec3 surfaceAlbedo = albedo * texture(ourTexture, TexCoord).rgb;
+
+    // Determine F0: interpolate between dielectric default and tinted metallic
+    // Support old typo uniform name as fallback
+    vec3 F0 = mix(baseReflectance, surfaceAlbedo, metallic);
+
+    float alpha = roughness * roughness; // perceptual roughness -> linear alpha
+
+    // Primary light
+    vec3 L1 = normalize(lightPos - FragPos);
+    vec3 Lo = CookTorrance(N, V, L1, F0, alpha, lightColor);
+
+    // Fill / secondary light
+    vec3 L2 = normalize(lightPos2 - FragPos);
+    Lo += CookTorrance(N, V, L2, F0, alpha, lightColor2);
+
+    vec3 ambient = vec3(0.03) * surfaceAlbedo; // subtle ambient; IBL would go here
+    return ambient + emissivity + Lo;
 }
 
 void main() {
-    vec3 color = PBR();
+    vec3 color = PBR_tex();
 
     // Reinhard tone mapping
     color = color / (color + vec3(1.0));

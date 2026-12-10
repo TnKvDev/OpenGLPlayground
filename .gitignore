@@ -98,7 +98,6 @@ http-client.private.env.json
 *.slo
 *.lo
 *.o
-*.obj
 
 # Precompiled Headers
 *.gch

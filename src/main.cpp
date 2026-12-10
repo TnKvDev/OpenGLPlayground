@@ -103,21 +103,19 @@ int main() {
 
 
         lightShader.SetVec3("objectColor", sphere.GetObjectColor());
-        lightShader.SetVec3("lightColor", lightCube.GetLightSourceColor());
+        lightShader.SetVec3("lightColor", lightCube.GetPosition());
         // lightShader.SetVec3("lightColor", glm::vec3(15.f, 15.f, 15.f));
         lightShader.SetVec3("lightPos", glm::vec3(5.0f, 5.0f, 5.0f));
         lightShader.SetVec3("camPos", cam.GetPosition());
 
         // PBR uniforms
-        lightShader.SetVec3("lightPos2", glm::vec3(-5.0f, 3.0f, -4.0f));
-        lightShader.SetVec3("lightColor2",
-                            glm::vec3(4.0f, 4.0f, 5.5f)); // blue fill
+        // lightShader.SetVec3("lightPos2", glm::vec3(-5.0f, 3.0f, -4.0f));
+        // lightShader.SetVec3("lightColor2", glm::vec3(4.0f, 4.0f, 5.5f)); // blue fill
 
         lightShader.SetVec3("albedo", glm::vec3(1.0f, 0.71f, 0.29f)); // base color
-        lightShader.SetVec3("baseReflactance",
-                            glm::vec3(0.04f)); // default dielectric F0
+        lightShader.SetVec3("baseReflactance",glm::vec3(0.04f)); // default dielectric F0
         lightShader.SetVec3("emissivity", glm::vec3(0.0f)); // no emission
-        lightShader.SetFloat("metallic", 0.5f); // 0 = dielectric, 1 = metal
+        lightShader.SetFloat("metallic", 1.0f); // 0 = dielectric, 1 = metal
         lightShader.SetFloat("roughness", 0.15f); // 0 = smooth, 1 = rough
 
         // RENDER HERE
@@ -125,8 +123,8 @@ int main() {
         cam.Update(lightCubeShader.GetProgram(), WIDTH, HEIGHT);
 
         // lightCube.Draw();
-        // sphere.Draw();
-        Logo.Draw();
+        sphere.Draw();
+        // Logo.Draw();
         // HuTao.Draw();
 
         // RENDER END
